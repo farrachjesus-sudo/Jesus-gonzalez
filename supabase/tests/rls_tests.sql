@@ -379,6 +379,50 @@ select tests.ok('Eliminar la cuenta borra perfil, expediente, sesiones y mensaje
 select tests.ok('Los pagos se conservan anonimizados tras la eliminación',
   (select count(*) from public.payments p join _c1_pays x using (id) where p.client_id is null) = (select count(*) from _c1_pays));
 
+-- ---------------------------------------------------------------------
+-- Pago por SINPE: el cliente declara, el admin confirma
+-- ---------------------------------------------------------------------
+insert into auth.users (email, raw_user_meta_data)
+values ('cliente9@farrach.test', '{"app":"clientes","full_name":"Cliente 9","phone":"88880009","age":30,"goal":"Mejorar técnica","experience":"Ninguna","modality":"individual","consent_data":true}');
+insert into tests.ids select 'c9', id from auth.users where email = 'cliente9@farrach.test';
+
+call tests.as_user('c9');
+set role authenticated;
+select tests.lives('Cliente declara su pago SINPE con referencia válida', 'select public.client_declare_payment(''SINPE 000123456'', ''Pago de inscripción'')');
+select tests.ok('La declaración guarda la referencia y no cambia el estado',
+  (select payment_reference = 'SINPE 000123456' and status = 'solicitada' from public.registration_requests where user_id = tests.id('c9')));
+select tests.throws('Referencia demasiado corta rechazada', 'select public.client_declare_payment(''12'')');
+select tests.throws('Referencia con caracteres raros rechazada', 'select public.client_declare_payment(''<script>1234</script>'')');
+select tests.ok('Cliente no puede cambiar el estado de su solicitud directamente',
+  not exists (select 1 from information_schema.table_privileges where grantee = 'authenticated' and table_name = 'registration_requests' and privilege_type = 'UPDATE'));
+reset role;
+
+call tests.as_user('c1');
+set role authenticated;
+select tests.throws('Cliente sin solicitud abierta no puede declarar pago', 'select public.client_declare_payment(''SINPE 999999'')');
+reset role;
+
+-- Declarar un pago NO confirma la inscripción
+select tests.ok('Sin confirmación del admin la cuenta sigue pendiente',
+  (select status from public.clients where id = tests.id('c9')) = 'pendiente');
+
+-- Solo el admin confirma, tras comprobar el movimiento
+call tests.as_user('admin');
+set role authenticated;
+select tests.ok('Admin ve la referencia declarada', (select count(*) from public.registration_requests where payment_reference = 'SINPE 000123456') = 1);
+select tests.ok('Admin ve la notificación de pago declarado', (select count(*) from public.notifications where kind = 'pago_declarado') >= 1);
+reset role;
+
+call tests.as_user('c9');
+set role authenticated;
+select tests.throws('Cliente no puede registrar su propio pago como admin', 'select public.admin_register_registration_payment(''' || '00000000-0000-0000-0000-000000000000' || ''', ''sinpe_movil'', ''X'')');
+reset role;
+
+-- Anónimo no puede declarar pagos
+set role anon;
+select tests.throws('Anónimo no puede declarar pagos', 'select public.client_declare_payment(''SINPE 000111'')');
+reset role;
+
 -- =====================================================================
 -- RESULTADO
 -- =====================================================================

@@ -4,6 +4,7 @@ import {
   formatCRC, formatDate, registrationStatusLabel, useAuth, useLoader, type Client,
 } from '@farrach/shared';
 import { useApi } from '@/lib/useApi';
+import { SinpePayment } from '@/components/SinpePayment';
 import { router } from 'expo-router';
 
 const STEPS = ['solicitada', 'pendiente_pago', 'pago_registrado', 'confirmada'] as const;
@@ -47,6 +48,17 @@ export function PendingAccount({ client, onRefresh }: { client: Client | null; o
       ) : (
         <Notice>No encontramos una solicitud de inscripción para esta cuenta. Contacta con tu entrenador.</Notice>
       )}
+      {r && (r.status === 'solicitada' || r.status === 'pendiente_pago' || r.status === 'pago_registrado') ? (
+        <>
+          <Spacer h={16} />
+          <SinpePayment
+            number={settings.data?.sinpe_number ?? null}
+            fee={r.fee_crc}
+            declared={{ reference: r.payment_reference, at: r.payment_declared_at }}
+            onDeclare={async (reference, note) => { await api.declarePayment(reference, note); reg.reload(); }}
+          />
+        </>
+      ) : null}
       {settings.data?.contact_phone || settings.data?.whatsapp ? (
         <>
           <Spacer h={16} />

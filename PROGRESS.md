@@ -17,7 +17,7 @@
 | 10. Publicación (EAS, AAB/APK, privacidad, Data Safety, eliminación, ficha, revisores) | 🟡 preparado · ⏳ acciones del propietario |
 
 ## Implementado
-**Base de datos** — 5 migraciones, 24 tablas, 35 funciones, RLS forzada en todo, Storage privado, Realtime, biblioteca de ~37 ejercicios y rutina «Circuito FARRACH». 104 pruebas automáticas.
+**Base de datos** — 5 migraciones, 24 tablas, 35 funciones, RLS forzada en todo, Storage privado, Realtime, biblioteca de ~37 ejercicios y rutina «Circuito FARRACH». 115 pruebas automáticas.
 
 **Edge Functions** — `admin-create-client` (alta por invitación, sin contraseñas), `admin-delete-account` (eliminación con cascada, fotos y pagos anonimizados), `send-push` (Expo Push vía webhook protegido).
 

@@ -21,7 +21,7 @@ Se asume que cualquier persona puede descompilar el APK de clientes y llamar dir
 - Privilegios revocados por defecto y concedidos tabla a tabla; `profiles` solo permite actualizar `full_name`, `phone`, `avatar_path`.
 - Funciones `SECURITY DEFINER` con `search_path` vacío; `EXECUTE` revocado a `public`/`anon` salvo lo explícitamente público.
 - Restricciones `check` en longitudes, rangos e importes; estados con enumerados.
-- Pruebas automáticas: `npm run test:db` ejecuta 104 comprobaciones (aislamiento entre clientes, intentos de escalada a admin, pagos falsos, sobrecupo, intensidades no autorizadas, mensajes ajenos, Storage, eliminación de cuentas…). Ver [docs/TESTING.md](docs/TESTING.md).
+- Pruebas automáticas: `npm run test:db` ejecuta 115 comprobaciones (aislamiento entre clientes, intentos de escalada a admin, pagos falsos, sobrecupo, intensidades no autorizadas, mensajes ajenos, Storage, eliminación de cuentas…). Ver [docs/TESTING.md](docs/TESTING.md).
 
 ## Credenciales
 - Las apps contienen únicamente `EXPO_PUBLIC_SUPABASE_URL` y la clave anon (públicas por diseño). `createFarrachClient` aborta si la clave es `service_role`.

@@ -100,7 +100,7 @@ npm test            # Motor del cronómetro e intensidades
 ```
 
 ```bash
-npm run test:db     # Migraciones + 104 pruebas de RLS y reglas de negocio en PostgreSQL local
+npm run test:db     # Migraciones + 115 pruebas de RLS y reglas de negocio en PostgreSQL local
 ```
 
 Resultados registrados en [docs/TESTING.md](docs/TESTING.md).

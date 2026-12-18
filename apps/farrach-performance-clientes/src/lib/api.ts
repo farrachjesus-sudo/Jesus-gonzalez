@@ -31,6 +31,10 @@ export function clientApi(db: FarrachClient, userId: string) {
       return must<RegistrationRequest | null>(await db.from('registration_requests').select('*')
         .eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle());
     },
+    /** El cliente DECLARA su pago SINPE; el administrador lo confirma después. */
+    async declarePayment(reference: string, note: string) {
+      must(await db.rpc('client_declare_payment', { p_reference: reference, p_note: note || null }));
+    },
     async cancelRegistration() {
       must(await db.rpc('cancel_my_registration'));
     },

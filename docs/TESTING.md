@@ -8,7 +8,7 @@ Solo se marca como superado lo que se ha **ejecutado**. Fecha de la última ejec
 |---|---|---|
 | TypeScript estricto (2 apps + shared) | `npm run typecheck` | ✅ sin errores |
 | Motor del cronómetro, intensidades, formato ₡, validación | `npm test` | ✅ 11/11 |
-| Migraciones + RLS + reglas de negocio (PostgreSQL 16 local con simulación de Supabase) | `npm run test:db` | ✅ 104/104 |
+| Migraciones + RLS + reglas de negocio (PostgreSQL 16 local con simulación de Supabase) | `npm run test:db` | ✅ 115/115 |
 | Script de la cuenta de revisores | incluido en `npm run test:db` | ✅ |
 | Edge Functions (tipos Deno) | `deno check supabase/functions/*/index.ts` | ✅ |
 | Bundle Android (Hermes) clientes y admin | `EXPO_OFFLINE=1 npx expo export --platform android` | ✅ ≈3,7 MB cada uno |
@@ -42,7 +42,7 @@ Solo se marca como superado lo que se ha **ejecutado**. Fecha de la última ejec
 | 19 | Mensajes privados | ✅ | Pruebas BD |
 | 20 | La música se activa y desactiva | ⏳ | Dispositivo |
 | 21 | Ambas apps funcionan en Android | ⏳ | Dispositivo |
-| 22 | Los permisos protegen la información | ✅ BD / ⏳ real | 104 pruebas |
+| 22 | Los permisos protegen la información | ✅ BD / ⏳ real | 115 pruebas |
 
 ## 3. Pruebas manuales pendientes (dispositivo Android real)
 Registrar fecha, dispositivo, versión de Android, resultado y observaciones.
@@ -81,7 +81,7 @@ Inicio: ____ · Fin (≥ 14 días continuos): ____
 | 18-12-2026 | BD | Eliminar una cuenta con pagos fallaba (FK `restrict`) | Alta | Corregido: pagos conservados anonimizados (`set null`) + prueba |
 | 18-12-2026 | BD | Admin no podía registrar ₡2.000 de un cliente creado directamente | Media | Corregido (política de pagos) + prueba |
 
-## 6. Detalle de las 104 pruebas de base de datos (última ejecución)
+## 6. Detalle de las 115 pruebas de base de datos (última ejecución)
 
 | # | Estado | Prueba |
 |---|---|---|

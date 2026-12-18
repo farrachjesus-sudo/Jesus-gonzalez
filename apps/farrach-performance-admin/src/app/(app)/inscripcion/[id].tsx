@@ -39,6 +39,15 @@ export default function InscripcionDetalle() {
         <Caption>CONSENTIMIENTO DE DATOS</Caption><Body>Aceptado el {formatDateTime(x.consent_at)}</Body><Spacer h={8} />
         <Caption>INSCRIPCIÓN</Caption><Heading>{formatCRC(x.fee_crc)}</Heading>
       </Card>
+      {x.payment_reference ? (
+        <Card>
+          <Caption>PAGO DECLARADO POR EL CLIENTE (SINPE)</Caption>
+          <Heading>Referencia: {x.payment_reference}</Heading>
+          {x.payment_note ? <Body muted>Nota: {x.payment_note}</Body> : null}
+          <Caption>Declarado el {formatDateTime(x.payment_declared_at ?? x.created_at)}</Caption>
+          <Notice>Compruébalo en tu banca antes de registrar el pago. Declararlo no confirma nada.</Notice>
+        </Card>
+      ) : null}
       <ErrorBanner message={error} />
 
       {x.status === 'solicitada' ? (

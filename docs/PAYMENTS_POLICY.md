@@ -23,3 +23,9 @@ Google Play exige su sistema de facturación para **bienes y servicios digitales
 
 ## Futuras integraciones (Costa Rica)
 El esquema (`payments.method`, `reference`, `status`) ya admite otros métodos. Una integración automática (p. ej. una pasarela con tarjetas o SINPE) debería confirmar el pago **en el servidor** (Edge Function con webhook firmado del proveedor) antes de insertar en `payments`. Nunca marcar pagos como realizados desde la app.
+
+## Pago por SINPE Móvil (implementado)
+- La app de clientes muestra el número SINPE configurado (`business_settings.sinpe_number`) y el importe.
+- El cliente declara su pago con la **referencia** del comprobante (`client_declare_payment`). Eso no cambia el estado de la inscripción.
+- Solo el administrador confirma el pago: comprueba el movimiento en su banca y lo registra (`admin_register_registration_payment`).
+- El asistente de la app no confirma pagos ni muestra mensajes de «pago con éxito» automáticos.

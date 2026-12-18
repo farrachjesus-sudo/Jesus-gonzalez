@@ -33,7 +33,7 @@ export type ClientWithProfile = Client & { profile: Pick<Profile, 'full_name' | 
 export type IntensityPresets = Record<IntensityLevel, { work: number; rest: number }>;
 
 export type BusinessSettings = {
-  id: 1; business_name: string; slogan: string; registration_fee_crc: number; currency: 'CRC';
+  id: 1; business_name: string; slogan: string; registration_fee_crc: number; currency: 'CRC'; sinpe_number: string | null;
   max_group_size: number; booking_cancel_hours: number;
   default_work_s: number; default_rest_s: number; default_cycles: number;
   intensity_presets: IntensityPresets;
@@ -54,7 +54,7 @@ export type ContentBlock = {
 export type RegistrationRequest = {
   id: string; user_id: string; full_name: string; email: string; phone: string; age: number;
   goal: string; experience: string | null; modality: TrainingModality; consent_data: boolean; consent_at: string;
-  fee_crc: number; status: RegistrationStatus; reviewed_by: string | null; reviewed_at: string | null;
+  fee_crc: number; payment_reference: string | null; payment_note: string | null; payment_declared_at: string | null; status: RegistrationStatus; reviewed_by: string | null; reviewed_at: string | null;
   rejection_reason: string | null; created_at: string; updated_at: string;
 };
 
