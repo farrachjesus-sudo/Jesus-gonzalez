@@ -151,7 +151,9 @@ select tests.lives('Admin rechaza la solicitud del atacante',
 select tests.ok('Panel del admin devuelve estadísticas',
   (public.admin_dashboard_stats() ->> 'active_clients')::int = 8);
 select tests.throws('Admin no puede insertar pagos de inscripción sin la función (evita duplicados/estado)',
-  format('insert into public.payments (client_id, concept, amount_crc, method, recorded_by) values (%L, ''inscripcion'', 2000, ''efectivo'', %L)', tests.id('c2'), tests.id('admin')));
+  format('insert into public.payments (client_id, registration_request_id, concept, amount_crc, method, recorded_by) select %L, id, ''inscripcion'', 2000, ''efectivo'', %L from public.registration_requests where user_id = %L', tests.id('c2'), tests.id('admin'), tests.id('c2')));
+select tests.lives('Admin registra inscripción de un cliente creado directamente (sin solicitud)',
+  format('insert into public.payments (client_id, concept, amount_crc, method, recorded_by) values (%L, ''inscripcion'', 2000, ''efectivo'', %L)', tests.id('c3'), tests.id('admin')));
 select tests.lives('Admin registra pago de una sesión',
   format('insert into public.payments (client_id, concept, amount_crc, method, recorded_by) values (%L, ''sesion'', 15000, ''efectivo'', %L)', tests.id('c2'), tests.id('admin')));
 

@@ -145,7 +145,8 @@ create policy payments_select on public.payments for select to authenticated
   using (client_id = auth.uid() or public.is_admin());
 create policy payments_admin_insert on public.payments for insert to authenticated
   with check (public.is_admin() and recorded_by = auth.uid() and status = 'registrado'
-              and concept <> 'inscripcion');
+              -- La inscripción ligada a una solicitud solo se registra con su función
+              and (concept <> 'inscripcion' or registration_request_id is null));
 
 -- exercise_categories / exercises
 create policy exercise_categories_read on public.exercise_categories for select to authenticated
