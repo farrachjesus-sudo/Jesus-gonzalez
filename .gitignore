@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+credentials.json
+*.p8
+*.p12
+google-service-account*.json
+.supabase/
