@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eliminar cuenta · FARRACH PERFORMANCE</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><a class="brand" href="index.html">FARRACH <span>PERFORMANCE</span></a></header>
+<main>
+<h1>Eliminar mi cuenta y mis datos</h1>
+<p>Desde esta página puedes solicitar la eliminación de tu cuenta de la aplicación <strong>FARRACH PERFORMANCE</strong> y de los datos asociados, sin necesidad de instalar la app.</p>
+<h2>Qué se elimina</h2>
+<ul>
+<li>Cuenta de acceso, perfil y datos de contacto.</li>
+<li>Expediente deportivo: rutinas asignadas, entrenamientos, resultados, medidas y pruebas físicas.</li>
+<li>Fotografías de progreso.</li>
+<li>Mensajes, notificaciones y reservas.</li>
+</ul>
+<h2>Qué se conserva</h2>
+<p>Los registros de pagos se conservan <strong>anonimizados</strong> (sin tu nombre ni correo) durante el plazo exigido por la normativa contable. El registro de esta solicitud (correo y fecha) se guarda como constancia de cumplimiento.</p>
+<h2>Cómo funciona</h2>
+<p>Recibiremos tu solicitud y verificaremos que eres titular de la cuenta (podremos escribirte al correo indicado). La eliminación se completa en un plazo máximo de [PLAZO]. Si tienes la app instalada también puedes hacerlo en <strong>Mi perfil → Eliminar mi cuenta</strong>.</p>
+<div class="card">
+  <form id="f">
+    <label for="email">Correo de tu cuenta</label>
+    <input id="email" type="email" required maxlength="254" autocomplete="email">
+    <label for="reason">Motivo (opcional)</label>
+    <textarea id="reason" rows="3" maxlength="1000"></textarea>
+    <button id="b" type="submit">SOLICITAR ELIMINACIÓN</button>
+    <p id="m" role="status"></p>
+  </form>
+</div>
+<p class="muted"><a href="privacidad.html">Política de privacidad</a></p>
+</main><footer>STRENGTH · CONTROL · PERFORMANCE</footer>
+<script src="config.js"></script>
+<script>
+const f = document.getElementById('f'), m = document.getElementById('m'), b = document.getElementById('b');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const cfg = window.FARRACH_CONFIG || {};
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) { m.className = 'err'; m.textContent = 'Servicio no configurado. Escríbenos a [CORREO DE CONTACTO].'; return; }
+  b.disabled = true; m.className = ''; m.textContent = 'Enviando…';
+  try {
+    const r = await fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/request_account_deletion_public', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey },
+      body: JSON.stringify({ p_email: document.getElementById('email').value.trim(), p_reason: document.getElementById('reason').value.trim() || null }),
+    });
+    if (!r.ok) throw new Error();
+    m.className = 'ok'; m.textContent = 'Solicitud recibida. Te contactaremos al correo indicado para confirmar la eliminación.'; f.reset();
+  } catch { m.className = 'err'; m.textContent = 'No se pudo enviar. Revisa el correo e inténtalo de nuevo.'; }
+  finally { b.disabled = false; }
+});
+</script>
+</body></html>

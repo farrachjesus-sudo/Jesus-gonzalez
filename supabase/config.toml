@@ -1,0 +1,40 @@
+# Configuración parcial para Supabase CLI (supabase functions deploy / db push).
+# Ejecuta `supabase link --project-ref <TU_PROYECTO>` antes de usarla.
+project_id = "farrach-performance"
+
+[functions.admin-create-client]
+verify_jwt = true
+
+[functions.admin-delete-account]
+verify_jwt = true
+
+# Llamada por un Database Webhook (no lleva JWT de usuario); se protege
+# con la cabecera x-webhook-secret = PUSH_WEBHOOK_SECRET.
+[functions.send-push]
+verify_jwt = false
+
+# ---------------------------------------------------------------------
+# Autenticación: correos con código de 6 dígitos (las apps no usan enlaces)
+# ---------------------------------------------------------------------
+[auth]
+site_url = "https://TU-DOMINIO"
+additional_redirect_urls = ["farrachperformance://**", "farrachadmin://**"]
+minimum_password_length = 8
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_confirmations = true
+otp_length = 6
+
+[auth.email.template.recovery]
+subject = "Código para restablecer tu contraseña · FARRACH PERFORMANCE"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.confirmation]
+subject = "Confirma tu correo · FARRACH PERFORMANCE"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.invite]
+subject = "Tu cuenta de FARRACH PERFORMANCE"
+content_path = "./supabase/templates/invite.html"
