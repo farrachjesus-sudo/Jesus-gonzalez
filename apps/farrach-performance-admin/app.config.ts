@@ -5,7 +5,11 @@ import type { ExpoConfig } from 'expo/config';
  * Identificador Android: com.farrachperformance.admin
  * Distribución controlada (APK firmado). No tiene registro público.
  */
-const projectId = process.env.EAS_PROJECT_ID_ADMIN;
+// ID público del proyecto EAS (no es secreto). Fijo para que las compilaciones en la nube siempre lo tengan.
+const projectId = process.env.EAS_PROJECT_ID_ADMIN ?? 'e262107a-4579-4c44-9f81-fc1cd798f242';
+// Valores públicos de Supabase (URL y clave anon). NUNCA la clave service_role.
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
 const config: ExpoConfig = {
   name: 'FARRACH ADMIN',
@@ -52,7 +56,7 @@ const config: ExpoConfig = {
   ],
   runtimeVersion: { policy: 'appVersion' },
   updates: projectId ? { url: `https://u.expo.dev/${projectId}` } : { enabled: false },
-  extra: { eas: projectId ? { projectId } : undefined },
+  extra: { eas: { projectId }, supabaseUrl, supabaseAnonKey },
 };
 
 export default config;

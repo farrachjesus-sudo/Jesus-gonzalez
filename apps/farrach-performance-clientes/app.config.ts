@@ -5,7 +5,11 @@ import type { ExpoConfig } from 'expo/config';
  * Identificador Android: com.farrachperformance.app
  * Las variables EXPO_PUBLIC_* son públicas (van dentro del APK): solo URL y clave anon.
  */
-const projectId = process.env.EAS_PROJECT_ID_CLIENTES;
+// ID público del proyecto EAS (no es secreto). Fijo para que las compilaciones en la nube siempre lo tengan.
+const projectId = process.env.EAS_PROJECT_ID_CLIENTES ?? '5700e0fa-314c-4336-900a-814c2b0d7d95';
+// Valores públicos de Supabase (URL y clave anon). NUNCA la clave service_role.
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
 const version = '1.0.0';
 
 const config: ExpoConfig = {
@@ -70,7 +74,9 @@ const config: ExpoConfig = {
   runtimeVersion: { policy: 'appVersion' },
   updates: projectId ? { url: `https://u.expo.dev/${projectId}` } : { enabled: false },
   extra: {
-    eas: projectId ? { projectId } : undefined,
+    eas: { projectId },
+    supabaseUrl,
+    supabaseAnonKey,
     privacyPolicyUrl: process.env.EXPO_PUBLIC_PRIVACY_URL ?? null,
     accountDeletionUrl: process.env.EXPO_PUBLIC_DELETION_URL ?? null,
   },
