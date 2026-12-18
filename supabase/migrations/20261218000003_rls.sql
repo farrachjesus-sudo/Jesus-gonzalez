@@ -298,4 +298,4 @@ alter publication supabase_realtime add table
   public.workout_assignments, public.workout_templates, public.workout_template_exercises,
   public.messages, public.notifications,
   public.appointment_bookings, public.training_appointments,
-  public.registration_requests, public.workout_sessions;
+  public.registration_requests, public.workout_sessions, public.clients;
