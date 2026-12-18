@@ -119,3 +119,5 @@ Resultados registrados en [docs/TESTING.md](docs/TESTING.md).
 - [RELEASE_NOTES.md](RELEASE_NOTES.md) — historial de versiones
 - [PROGRESS.md](PROGRESS.md) — implementado y pendiente
 - [docs/](docs/) — pruebas, acceso para revisores, política de pagos y ficha de Play Store
+
+> Atajo: `PROJECT_REF=<ref> ./supabase/scripts/setup.sh` ejecuta el enlace, las migraciones y el despliegue de las Edge Functions, y muestra los pasos manuales restantes.
