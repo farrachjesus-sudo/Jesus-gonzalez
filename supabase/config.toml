@@ -1,0 +1,14 @@
+# Configuración parcial para Supabase CLI (supabase functions deploy / db push).
+# Ejecuta `supabase link --project-ref <TU_PROYECTO>` antes de usarla.
+project_id = "farrach-performance"
+
+[functions.admin-create-client]
+verify_jwt = true
+
+[functions.admin-delete-account]
+verify_jwt = true
+
+# Llamada por un Database Webhook (no lleva JWT de usuario); se protege
+# con la cabecera x-webhook-secret = PUSH_WEBHOOK_SECRET.
+[functions.send-push]
+verify_jwt = false

@@ -38,7 +38,7 @@ export default function Pagos() {
           <Row style={{ justifyContent: 'space-between' }}>
             <View style={{ flex: 1 }}>
               <Heading>{formatCRC(p.amount_crc)} · {paymentConceptLabel[p.concept]}</Heading>
-              <Caption style={{ letterSpacing: 0.3, marginTop: 2 }}>{p.profile?.full_name} · {formatDate(p.paid_at)} · {paymentMethodLabel[p.method]}{p.reference ? ' · ' + p.reference : ''}{p.status === 'anulado' ? ' · ANULADO' : ''}</Caption>
+              <Caption style={{ letterSpacing: 0.3, marginTop: 2 }}>{p.profile?.full_name ?? "Cuenta eliminada"} · {formatDate(p.paid_at)} · {paymentMethodLabel[p.method]}{p.reference ? ' · ' + p.reference : ''}{p.status === 'anulado' ? ' · ANULADO' : ''}</Caption>
             </View>
             {p.status === 'registrado' ? <Button small variant="ghost" title="ANULAR" onPress={() => voidIt(p.id)} /> : null}
           </Row>

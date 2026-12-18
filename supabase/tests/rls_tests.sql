@@ -366,6 +366,19 @@ set role authenticated;
 select tests.ok('Admin ve las solicitudes de eliminación', (select count(*) from public.account_deletion_requests) = 2);
 reset role;
 
+-- Eliminación definitiva (lo que hace la Edge Function admin-delete-account con service_role)
+select tests.ok('Precondición: c1 tiene pagos registrados',
+  (select count(*) from public.payments where client_id = tests.id('c1')) > 0);
+create temp table _c1_pays as select id from public.payments where client_id = tests.id('c1');
+delete from auth.users where id = tests.id('c1');
+select tests.ok('Eliminar la cuenta borra perfil, expediente, sesiones y mensajes',
+  not exists (select 1 from public.profiles where id = tests.id('c1'))
+  and not exists (select 1 from public.clients where id = tests.id('c1'))
+  and not exists (select 1 from public.workout_sessions where client_id = tests.id('c1'))
+  and not exists (select 1 from public.conversations where client_id = tests.id('c1')));
+select tests.ok('Los pagos se conservan anonimizados tras la eliminación',
+  (select count(*) from public.payments p join _c1_pays x using (id) where p.client_id is null) = (select count(*) from _c1_pays));
+
 -- =====================================================================
 -- RESULTADO
 -- =====================================================================

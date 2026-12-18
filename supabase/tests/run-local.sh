@@ -23,3 +23,7 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
 done
 echo "→ pruebas de seguridad y reglas de negocio"
 "${PSQL[@]}" -f "$HERE/rls_tests.sql"
+
+echo "→ script de cuenta de demostración (revisores de Google Play)"
+"${PSQL[@]}" -c "insert into auth.users (email, raw_user_meta_data) values ('revision@example.com', '{}')"
+"${PSQL[@]}" -f "$ROOT/supabase/scripts/demo_reviewer.sql"

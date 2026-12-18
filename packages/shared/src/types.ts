@@ -59,7 +59,7 @@ export type RegistrationRequest = {
 };
 
 export type Payment = {
-  id: string; client_id: string; registration_request_id: string | null; concept: PaymentConcept;
+  id: string; client_id: string | null; registration_request_id: string | null; concept: PaymentConcept;
   amount_crc: number; method: PaymentMethod; reference: string | null; paid_at: string; status: PaymentStatus;
   notes: string | null; recorded_by: string; voided_by: string | null; voided_at: string | null; created_at: string;
 };

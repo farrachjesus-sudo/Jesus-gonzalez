@@ -188,7 +188,8 @@ create trigger registration_requests_touch before update on public.registration_
 
 create table public.payments (
   id                       uuid primary key default gen_random_uuid(),
-  client_id                uuid not null references public.profiles (id) on delete restrict,
+  -- Al eliminar una cuenta el pago se conserva anonimizado (registro contable).
+  client_id                uuid references public.profiles (id) on delete set null,
   registration_request_id  uuid references public.registration_requests (id) on delete set null,
   concept                  public.payment_concept not null,
   amount_crc               integer not null check (amount_crc > 0),
